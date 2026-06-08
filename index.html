@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科大讯飞 · 全国战略布局</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { 
+  width: 100%; height: 100%; overflow: hidden; 
+  background: #000; color: #fff; 
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+#globe-container { width: 100%; height: 100%; position: relative; }
+
+/* Top-left title */
+#title-panel {
+  position: absolute; top: 40px; left: 50px;
+  z-index: 10; pointer-events: none;
+}
+#title-panel h1 {
+  font-size: 32px; font-weight: 700;
+  background: linear-gradient(90deg, #00d4ff, #0077ff, #00d4ff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+  letter-spacing: 4px;
+}
+#title-panel .subtitle {
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  letter-spacing: 6px; margin-top: 8px;
+  font-weight: 300;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Bottom-right legend */
+#legend {
+  position: absolute; bottom: 50px; right: 50px;
+  z-index: 10; pointer-events: none;
+  background: rgba(0,10,30,0.75);
+  border: 1px solid rgba(0,150,255,0.2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  backdrop-filter: blur(12px);
+  min-width: 160px;
+}
+#legend .legend-title {
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  letter-spacing: 2px; margin-bottom: 12px;
+  font-weight: 300;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px; font-size: 13px; color: rgba(255,255,255,0.8);
+}
+.legend-item:last-child { margin-bottom: 0; }
+.legend-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+}
+.legend-dot.hq {
+  background: radial-gradient(circle, #ffd700, #ff6b35);
+  box-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+.legend-dot.rd {
+  background: radial-gradient(circle, #00e5ff, #0066ff);
+  box-shadow: 0 0 8px rgba(0,229,255,0.5);
+}
+.legend-dot.branch {
+  background: radial-gradient(circle, #00ff88, #009944);
+  box-shadow: 0 0 8px rgba(0,255,136,0.4);
+}
+
+/* Bottom-left stats */
+#stats {
+  position: absolute; bottom: 50px; left: 50px;
+  z-index: 10; pointer-events: none;
+  display: flex; gap: 40px;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-number {
+  font-size: 36px; font-weight: 700;
+  background: linear-gradient(180deg, #fff 30%, rgba(0,150,255,0.6));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; color: rgba(255,255,255,0.4);
+  letter-spacing: 2px; margin-top: 6px;
+  font-weight: 300;
+}
+
+/* Tooltip */
+#tooltip {
+  position: absolute; display: none; z-index: 20;
+  background: rgba(0,10,30,0.85);
+  border: 1px solid rgba(0,150,255,0.3);
+  border-radius: 8px;
+  padding: 10px 16px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  font-size: 14px; white-space: nowrap;
+}
+#tooltip .city-name {
+  color: #fff; font-weight: 600; font-size: 15px;
+}
+#tooltip .city-type {
+  color: rgba(0,229,255,0.7); font-size: 12px; margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #title-panel { top: 20px; left: 20px; }
+  #title-panel h1 { font-size: 20px; }
+  #title-panel .subtitle { font-size: 11px; }
+  #legend { bottom: 20px; right: 20px; padding: 14px 18px; }
+  #stats { bottom: 20px; left: 20px; gap: 20px; }
+  .stat-number { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="globe-container">
+  <div id="title-panel">
+    <h1>科大讯飞 · 全球战略布局</h1>
+    <div class="subtitle">iFLYTEK · GLOBAL PRESENCE</div>
+  </div>
+  <div id="stats">
+    <div class="stat-item">
+      <div class="stat-number" id="cityCount">47</div>
+      <div class="stat-label">城市布局</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="hqCount">2</div>
+      <div class="stat-label">总部</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="overseaCount">10</div>
+      <div class="stat-label">海外机构</div>
+    </div>
+  </div>
+  <div id="legend">
+    <div class="legend-title">图 例</div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#FFD700,rgba(0,0,0,0));box-shadow:0 0 8px #FFD700"></div>🏢 全球总部<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">1</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#FF8C00,rgba(0,0,0,0));box-shadow:0 0 8px #FF8C00"></div>🏛️ 国际总部<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">1</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#00BFFF,rgba(0,0,0,0));box-shadow:0 0 8px #00BFFF"></div>🏛️ 区域总部<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">4</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#00FF88,rgba(0,0,0,0));box-shadow:0 0 8px #00FF88"></div>🔬 研发中心<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">5</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#FF69B4,rgba(0,0,0,0));box-shadow:0 0 8px #FF69B4"></div>🏗️ 分公司<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">25</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#AA66FF,rgba(0,0,0,0));box-shadow:0 0 8px #AA66FF"></div>🧬 海外研发<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">2</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#FF4444,rgba(0,0,0,0));box-shadow:0 0 8px #FF4444"></div>🌏 海外子公司<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">8</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:radial-gradient(circle,#00CCCC,rgba(0,0,0,0));box-shadow:0 0 8px #00CCCC"></div>🌴 东南亚基地<span style="margin-left:auto;color:rgba(255,255,255,0.3);font-size:11px">1</span></div>
+  </div>
+  <div id="tooltip">
+    <div class="city-name"></div>
+    <div class="city-type"></div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ─── City Data ─────────────────────────────────────────────────────────────
+const cities = [
+  { name:'合肥', lat:31.8316, lng:117.1294, type:'hq', detail:'全球总部·核心研发' },
+  { name:'香港', lat:22.3193, lng:114.1694, type:'intl', detail:'国际总部·数码港' },
+  { name:'武汉', lat:30.5928, lng:114.3055, type:'region', detail:'华中总部·讯飞华中' },
+  { name:'三亚', lat:18.2528, lng:109.5120, type:'region', detail:'海南自贸港总部' },
+  { name:'广州', lat:23.1291, lng:113.2644, type:'region', detail:'华南有限公司' },
+  { name:'成都', lat:30.5728, lng:104.0668, type:'region', detail:'西南有限公司' },
+  { name:'北京', lat:39.9042, lng:116.4074, type:'rd', detail:'核心研发中心·华北' },
+  { name:'上海', lat:31.2304, lng:121.4737, type:'rd', detail:'科大讯飞上海科技' },
+  { name:'深圳', lat:22.5431, lng:114.0579, type:'rd', detail:'深圳研发中心' },
+  { name:'西安', lat:34.3416, lng:108.9398, type:'rd', detail:'西安研发中心' },
+  { name:'苏州', lat:31.2990, lng:120.5853, type:'rd', detail:'苏州科技公司' },
+  { name:'杭州', lat:30.2741, lng:120.1551, type:'branch', detail:'浙江讯飞智能' },
+  { name:'南京', lat:32.0603, lng:118.7969, type:'branch', detail:'江苏区域' },
+  { name:'重庆', lat:29.4316, lng:106.9123, type:'branch', detail:'西南区域' },
+  { name:'天津', lat:39.3434, lng:117.3616, type:'branch', detail:'天津智汇谷' },
+  { name:'长沙', lat:28.2282, lng:112.9388, type:'branch', detail:'湖南区域' },
+  { name:'郑州', lat:34.7466, lng:113.6253, type:'branch', detail:'河南讯飞' },
+  { name:'济南', lat:36.6512, lng:116.9972, type:'branch', detail:'山东科讯' },
+  { name:'沈阳', lat:41.8057, lng:123.4315, type:'branch', detail:'辽宁区域' },
+  { name:'哈尔滨', lat:45.8038, lng:126.5350, type:'branch', detail:'黑龙江区域' },
+  { name:'贵阳', lat:26.6470, lng:106.6302, type:'branch', detail:'贵州区域' },
+  { name:'福州', lat:26.0745, lng:119.2965, type:'branch', detail:'福建科大' },
+  { name:'厦门', lat:24.4798, lng:118.0894, type:'branch', detail:'福建区域' },
+  { name:'珠海', lat:22.2711, lng:113.5767, type:'branch', detail:'讯飞互动电子' },
+  { name:'宁波', lat:29.8683, lng:121.5440, type:'branch', detail:'浙江区域' },
+  { name:'大连', lat:38.9140, lng:121.6147, type:'branch', detail:'辽宁区域' },
+  { name:'青岛', lat:36.0671, lng:120.3826, type:'branch', detail:'山东区域' },
+  { name:'兰州', lat:36.0611, lng:103.8343, type:'branch', detail:'甘肃区域' },
+  { name:'南宁', lat:22.8170, lng:108.3665, type:'branch', detail:'广西区域' },
+  { name:'无锡', lat:31.4909, lng:120.3117, type:'branch', detail:'江苏区域' },
+  { name:'南昌', lat:28.6820, lng:115.8580, type:'branch', detail:'江西讯飞' },
+  { name:'太原', lat:37.8706, lng:112.5509, type:'branch', detail:'山西讯飞' },
+  { name:'呼和浩特', lat:40.8420, lng:111.7490, type:'branch', detail:'内蒙古讯飞' },
+  { name:'石家庄', lat:38.0428, lng:114.5149, type:'branch', detail:'河北区域' },
+  { name:'雄安', lat:39.0437, lng:115.8830, type:'branch', detail:'雄安AI' },
+  { name:'芜湖', lat:31.3529, lng:118.4328, type:'branch', detail:'芜湖智汇谷' },
+  { name:'昆明', lat:25.0389, lng:102.7183, type:'sea', detail:'南亚东南亚基地' },
+  { name:'新加坡', lat:1.3521, lng:103.8198, type:'oversea', detail:'AI Deepting等3家' },
+  { name:'东京', lat:35.6762, lng:139.6503, type:'oversea', detail:'iFLYTEK JAPAN等3家' },
+  { name:'首尔', lat:37.5665, lng:126.9780, type:'oversea', detail:'iFlytek Korea' },
+  { name:'巴黎', lat:48.8566, lng:2.3522, type:'oversea', detail:'IFLYTEK EUROPE' },
+  { name:'布达佩斯', lat:47.4979, lng:19.0402, type:'oversea', detail:'Danu Tech Europe' },
+  { name:'旧金山', lat:37.7749, lng:-122.4194, type:'oversea', detail:'Beyond AI等3家' },
+  { name:'吉隆坡', lat:3.1390, lng:101.6869, type:'oversea', detail:'IFLYTEK INTELLIGENT' },
+  { name:'澳门', lat:22.1987, lng:113.5439, type:'oversea', detail:'科大讯飞澳门' },
+  { name:'香港研发', lat:22.3100, lng:114.1800, type:'oversea_rd', detail:'国际研发中心 · 讯飞医疗研究院' },
+];
+
+// Which cities get connection lines from HQ
+const majorBranches = ['北京','上海','广州','深圳','成都','武汉','西安','南京','重庆','香港','新加坡','东京','首尔','巴黎','旧金山','吉隆坡'];
+
+// ─── Scene Setup ────────────────────────────────────────────────────────────
+const container = document.getElementById('globe-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 2000);
+camera.position.set(0, 2, 8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+container.insertBefore(renderer.domElement, container.firstChild);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.rotateSpeed = 0.8;
+controls.minDistance = 1.0;
+controls.maxDistance = 20;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.6;
+controls.target.set(0, 0, 0);
+
+const GLOBE_RADIUS = 1.8;
+
+// ─── Starfield ──────────────────────────────────────────────────────────────
+function createStars() {
+  const count = 6000;
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  const colors = new Float32Array(count * 3);
+  
+  for (let i = 0; i < count; i++) {
+    const radius = 50 + Math.random() * 450;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    
+    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = radius * Math.cos(phi);
+    
+    sizes[i] = 0.5 + Math.random() * 2.0;
+    
+    const brightness = 0.5 + Math.random() * 0.5;
+    colors[i * 3] = brightness;
+    colors[i * 3 + 1] = brightness;
+    colors[i * 3 + 2] = brightness + Math.random() * 0.2;
+  }
+  
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  
+  const material = new THREE.PointsMaterial({
+    size: 0.15,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.9,
+    sizeAttenuation: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  
+  const stars = new THREE.Points(geometry, material);
+  scene.add(stars);
+  return stars;
+}
+const stars = createStars();
+
+// ─── Globe ──────────────────────────────────────────────────────────────────
+const globeGeometry = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
+const globeTextureLoader = new THREE.TextureLoader();
+const textureUrl = 'https://unpkg.com/three-globe@2.24.8/example/img/earth-blue-marble.jpg';
+
+const globeMaterial = new THREE.MeshPhongMaterial({
+  map: globeTextureLoader.load(textureUrl),
+  specular: new THREE.Color(0x222244),
+  shininess: 15,
+  emissive: new THREE.Color(0x000022),
+  emissiveIntensity: 0.1,
+});
+const globe = new THREE.Mesh(globeGeometry, globeMaterial);
+scene.add(globe);
+
+// Fallback if texture fails
+globeTextureLoader.load(textureUrl, () => {}, undefined, () => {
+  globe.material = new THREE.MeshPhongMaterial({
+    color: 0x1a2a6a, emissive: 0x0a1a3a, emissiveIntensity: 0.3,
+    specular: 0x222244, shininess: 20,
+  });
+});
+
+// Atmosphere glow
+const atmosGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.015, 64, 64);
+const atmosMaterial = new THREE.MeshPhongMaterial({
+  color: 0x4488ff,
+  transparent: true,
+  opacity: 0.08,
+  side: THREE.FrontSide,
+  depthWrite: false,
+});
+const atmosphere = new THREE.Mesh(atmosGeometry, atmosMaterial);
+scene.add(atmosphere);
+
+// Outer glow ring
+const glowGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.06, 48, 48);
+const glowMaterial = new THREE.ShaderMaterial({
+  vertexShader: `
+    varying vec3 vNormal;
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vNormal;
+    void main() {
+      float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+      gl_FragColor = vec4(0.3, 0.6, 1.0, intensity * 0.6);
+    }
+  `,
+  transparent: true,
+  side: THREE.FrontSide,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+});
+const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
+scene.add(glowMesh);
+
+// ─── Lights ─────────────────────────────────────────────────────────────────
+const ambientLight = new THREE.AmbientLight(0x222244, 0.5);
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xffffff, 2.0);
+sunLight.position.set(5, 5, 10);
+scene.add(sunLight);
+
+const fillLight = new THREE.DirectionalLight(0x4488ff, 0.5);
+fillLight.position.set(-5, 0, -5);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x88ccff, 0.8);
+rimLight.position.set(0, -5, -5);
+scene.add(rimLight);
+
+// ─── Coordinates Conversion ────────────────────────────────────────────────
+function latLngToPosition(lat, lng, radius = GLOBE_RADIUS) {
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lng + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+// ─── Glow Texture for Markers ──────────────────────────────────────────────
+function createGlowTexture(color1, color2, size = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  
+  const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+  gradient.addColorStop(0, color1);
+  gradient.addColorStop(0.3, color1);
+  gradient.addColorStop(0.6, color2);
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
+  
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  
+  return new THREE.CanvasTexture(canvas);
+}
+
+const glowTexHQ = createGlowTexture('#FFD700', 'rgba(255,100,0,0)');
+const glowTexIntl = createGlowTexture('#FF8C00', 'rgba(200,100,0,0)');
+const glowTexRegion = createGlowTexture('#00BFFF', 'rgba(0,100,255,0)');
+const glowTexRD = createGlowTexture('#00FF88', 'rgba(0,200,100,0)');
+const glowTexBranch = createGlowTexture('#FF69B4', 'rgba(200,50,100,0)');
+const glowTexOverseaRD = createGlowTexture('#AA66FF', 'rgba(100,50,200,0)');
+const glowTexOversea = createGlowTexture('#FF4444', 'rgba(200,0,0,0)');
+const glowTexSea = createGlowTexture('#00CCCC', 'rgba(0,150,150,0)');
+
+const typeConfig = {
+  hq:{tex:glowTexHQ,color:0xffd700,scale:0.15,pulse:0.22},
+  intl:{tex:glowTexIntl,color:0xff8c00,scale:0.15,pulse:0.22},
+  region:{tex:glowTexRegion,color:0x00bfff,scale:0.10,pulse:0.15},
+  rd:{tex:glowTexRD,color:0x00ff88,scale:0.09,pulse:0.14},
+  branch:{tex:glowTexBranch,color:0xff69b4,scale:0.07,pulse:0.11},
+  oversea_rd:{tex:glowTexOverseaRD,color:0xaa66ff,scale:0.09,pulse:0.14},
+  oversea:{tex:glowTexOversea,color:0xff4444,scale:0.07,pulse:0.11},
+  sea:{tex:glowTexSea,color:0x00cccc,scale:0.09,pulse:0.14},
+};
+
+// ─── Create Markers ─────────────────────────────────────────────────────────
+const markers = [];
+const labelElements = [];
+
+cities.forEach((city) => {
+  const pos = latLngToPosition(city.lat, city.lng, GLOBE_RADIUS);
+  
+  // Choose texture based on type
+  const cfg = typeConfig[city.type] || typeConfig.branch;
+  let tex = cfg.tex, color = cfg.color, scale = cfg.scale;
+  
+  // Main glow sprite
+  const spriteMat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 0.9,
+  });
+  const sprite = new THREE.Sprite(spriteMat);
+  sprite.position.copy(pos);
+  sprite.scale.set(scale, scale, 1);
+  scene.add(sprite);
+  
+  // Inner bright dot
+  const dotMat = new THREE.PointsMaterial({
+    color: color,
+    size: 0.08,
+    sizeAttenuation: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const dotGeom = new THREE.BufferGeometry();
+  dotGeom.setAttribute('position', new THREE.Float32BufferAttribute([pos.x, pos.y, pos.z], 3));
+  const dot = new THREE.Points(dotGeom, dotMat);
+  scene.add(dot);
+  
+  // Pulsing ring (second sprite for pulse animation)
+  const pulseMat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 0.5,
+  });
+  const pulse = new THREE.Sprite(pulseMat);
+  pulse.position.copy(pos);
+  const pulseScale = cfg.pulse;
+  pulse.scale.set(pulseScale, pulseScale, 1);
+  scene.add(pulse);
+  
+  // Light Beam
+  const beamLength = 0.3 + Math.random() * 0.2;
+  const beamMat = new THREE.LineBasicMaterial({
+    color: color,
+    transparent: true,
+    opacity: 0.4,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const beamPositions = new Float32Array(6);
+  const beamGeom = new THREE.BufferGeometry();
+  beamGeom.setAttribute('position', new THREE.BufferAttribute(beamPositions, 3));
+  const beam = new THREE.Line(beamGeom, beamMat);
+  scene.add(beam);
+  
+  markers.push({
+    city,
+    pos,
+    sprite,
+    pulse,
+    pulseMat,
+    dot,
+    beam,
+    beamLength,
+    beamMat,
+    beamGeom,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.5 + Math.random() * 0.5,
+  });
+});
+
+// ─── Connection Lines from HQ ────────────────────────────────────────────────
+function createConnectionLine(fromPos, toPos, color = 0x00aaff) {
+  const mid = new THREE.Vector3().addVectors(fromPos, toPos).multiplyScalar(0.5);
+  const dist = fromPos.distanceTo(toPos);
+  const height = Math.max(dist * 0.4, 0.5);
+  mid.normalize().multiplyScalar(GLOBE_RADIUS + height);
+  
+  const segments = 40;
+  const points = [];
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const a = 1 - t;
+    const b = 1 - t;
+    const p = new THREE.Vector3()
+      .copy(fromPos).multiplyScalar(a * a)
+      .add(mid.clone().multiplyScalar(2 * a * t))
+      .add(toPos.clone().multiplyScalar(t * t));
+    points.push(p);
+  }
+  
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  const material = new THREE.LineBasicMaterial({
+    color: color,
+    transparent: true,
+    opacity: 0.15,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const line = new THREE.Line(geometry, material);
+  scene.add(line);
+  
+  // Brighter inner line
+  const innerMat = new THREE.LineBasicMaterial({
+    color: 0x00ffff,
+    transparent: true,
+    opacity: 0.05,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const innerLine = new THREE.Line(geometry.clone(), innerMat);
+  scene.add(innerLine);
+  
+  return { line, innerLine, material, innerMat };
+}
+
+const hqCity = cities.find(c => c.type === 'hq');
+const intlCity = cities.find(c => c.type === 'intl');
+const hqPos = latLngToPosition(hqCity.lat, hqCity.lng, GLOBE_RADIUS);
+const intlPos = intlCity ? latLngToPosition(intlCity.lat, intlCity.lng, GLOBE_RADIUS) : null;
+
+const connections = [];
+majorBranches.forEach(name => {
+  const city = cities.find(c => c.name === name);
+  if (!city) return;
+  const pos = latLngToPosition(city.lat, city.lng, GLOBE_RADIUS);
+  connections.push(createConnectionLine(hqPos, pos));
+  if (intlPos && (city.type === 'oversea' || city.type === 'oversea_rd' || city.type === 'sea')) {
+    connections.push(createConnectionLine(intlPos, pos, 0xff8800));
+  }
+});
+
+// ─── Floating Labels ─────────────────────────────────────────────────────────
+// We use HTML divs positioned via project
+const tooltip = document.getElementById('tooltip');
+const tooltipName = tooltip.querySelector('.city-name');
+const tooltipType = tooltip.querySelector('.city-type');
+
+// Create floating label divs
+cities.forEach((city, i) => {
+  const el = document.createElement('div');
+  el.className = 'floating-label';
+  el.style.cssText = `
+    position: absolute; z-index: 15; pointer-events: none;
+    font-size: 12px; color: rgba(255,255,255,0.8);
+    text-shadow: 0 0 10px rgba(0,100,255,0.8), 0 0 20px rgba(0,0,0,0.9);
+    font-weight: 500; letter-spacing: 1px;
+    transition: opacity 0.3s; white-space: nowrap;
+    font-family: 'PingFang SC','Microsoft YaHei',sans-serif;
+    display: none;
+  `;
+  if (city.type === 'hq' || city.type === 'intl') {
+    el.style.color = city.type === 'hq' ? '#FFD700' : '#FF8C00';
+    el.style.fontWeight = '700';
+    el.style.fontSize = '14px';
+  } else if (city.type === 'region') {
+    el.style.color = '#00BFFF';
+  } else if (city.type === 'rd' || city.type === 'oversea_rd') {
+    el.style.color = '#00FF88';
+  } else if (city.type === 'sea') {
+    el.style.color = '#00CCCC';
+  }
+  el.textContent = city.name;
+  container.appendChild(el);
+  labelElements.push(el);
+});
+
+// ─── Mouse Interaction ──────────────────────────────────────────────────────
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let hoveredIndex = -1;
+
+function getMarkerIntersects(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  
+  const spheres = [];
+  markers.forEach((m, i) => {
+    const s = new THREE.Sphere(m.pos, 0.15);
+    spheres.push({ sphere: s, index: i });
+  });
+  
+  const intersects = [];
+  spheres.forEach(({ sphere, index }) => {
+    if (raycaster.ray.intersectsSphere(sphere)) {
+      intersects.push({ index });
+    }
+  });
+  
+  return intersects;
+}
+
+renderer.domElement.addEventListener('mousemove', (event) => {
+  const intersects = getMarkerIntersects(event);
+  
+  if (intersects.length > 0) {
+    const idx = intersects[0].index;
+    const city = cities[idx];
+    document.body.style.cursor = 'pointer';
+    
+    tooltip.style.display = 'block';
+    tooltip.style.left = (event.clientX + 15) + 'px';
+    tooltip.style.top = (event.clientY - 10) + 'px';
+    tooltipName.textContent = city.name;
+    tooltipType.textContent = city.detail;
+    
+    hoveredIndex = idx;
+  } else {
+    document.body.style.cursor = 'default';
+    tooltip.style.display = 'none';
+    hoveredIndex = -1;
+  }
+});
+
+renderer.domElement.addEventListener('mouseleave', () => {
+  tooltip.style.display = 'none';
+  hoveredIndex = -1;
+});
+
+// ─── Resize ─────────────────────────────────────────────────────────────────
+function onResize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+// ─── Animation Loop ─────────────────────────────────────────────────────────
+const clock = new THREE.Clock();
+
+function animate() {
+  const time = clock.getElapsedTime();
+  
+  controls.update();
+  
+  // Animate stars (slow rotation)
+  stars.rotation.y += 0.00005;
+  stars.rotation.x += 0.00001;
+  
+  // Animate markers
+  markers.forEach((m, i) => {
+    const city = m.city;
+    // Pulse
+    const pulse = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(time * 2.0 * m.speed + m.phase));
+    m.pulseMat.opacity = 0.3 * pulse;
+    const baseScale = typeConfig[city.type] ? typeConfig[city.type].pulse : 0.11;
+    const s = baseScale * (0.8 + 0.4 * pulse);
+    m.pulse.scale.set(s, s, 1);
+    
+    // Light beam animation
+    const beamProgress = (time * 1.5 * m.speed + m.phase) % 1.0;
+    const up = m.pos.clone().normalize();
+    const start = m.pos.clone().add(up.clone().multiplyScalar(0.02));
+    const end = m.pos.clone().add(up.clone().multiplyScalar(m.beamLength * (0.3 + 0.7 * beamProgress)));
+    const positions = m.beam.geometry.attributes.position.array;
+    positions[0] = start.x; positions[1] = start.y; positions[2] = start.z;
+    positions[3] = end.x; positions[4] = end.y; positions[5] = end.z;
+    m.beam.geometry.attributes.position.needsUpdate = true;
+    
+    const beamOpacity = 0.15 + 0.35 * (0.5 + 0.5 * Math.sin(beamProgress * Math.PI));
+    m.beamMat.opacity = beamOpacity;
+  });
+  
+  // Update label positions (project 3D to screen)
+  markers.forEach((m, i) => {
+    const el = labelElements[i];
+    const pos = m.pos.clone();
+    // Offset slightly above the marker
+    const up = pos.clone().normalize().multiplyScalar(0.25);
+    pos.add(up);
+    
+    const projected = pos.clone().project(camera);
+    const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
+    const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+    
+    if (projected.z < 1) {
+      el.style.display = 'block';
+      el.style.transform = `translate(-50%, -50%)`;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      // Fade based on distance
+      const dist = camera.position.distanceTo(m.pos);
+      const opacity = Math.max(0, Math.min(1, 1 - (dist - 2) / 8));
+      el.style.opacity = opacity * (hoveredIndex === i ? 1 : 0.8);
+    } else {
+      el.style.display = 'none';
+    }
+  });
+  
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Fallback: if we can't load the texture, use a colored globe
+globeTextureLoader.load(
+  textureUrl,
+  () => {},
+  undefined,
+  () => {
+    // Texture failed to load – use procedural colored globe
+    globe.material = new THREE.MeshPhongMaterial({
+      color: 0x1a2a6a,
+      emissive: 0x0a1a3a,
+      emissiveIntensity: 0.3,
+      specular: 0x222244,
+      shininess: 20,
+    });
+  }
+);
+
+console.log('科大讯飞 · 全国战略布局 — 3D Interactive Globe loaded');
+console.log(`Total cities: ${cities.length}`);
+</script>
+</body>
+</html>
